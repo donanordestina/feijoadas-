@@ -171,8 +171,8 @@ body {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 36px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
   align-items: center;
 }
 
@@ -219,13 +219,19 @@ body {
   font-weight: 600;
 }
 
+.hero-dual-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
 .hero-image-card {
   position: relative;
-  border-radius: 24px;
+  border-radius: 22px;
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   box-shadow: var(--shadow);
 }
 
@@ -238,11 +244,11 @@ body {
 
 .hero-logo-badge {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 82px;
-  height: 82px;
-  border-radius: 16px;
+  top: 12px;
+  right: 12px;
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
   overflow: hidden;
   border: 2px solid var(--gold);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
@@ -257,25 +263,26 @@ body {
 
 .price-tag {
   position: absolute;
-  bottom: 16px;
-  left: 16px;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
   background: rgba(24, 13, 8, 0.92);
   border: 1px solid var(--gold);
-  padding: 10px 16px;
-  border-radius: 14px;
+  padding: 8px 12px;
+  border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
 }
 
 .price-tag span {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   font-weight: 600;
 }
 
 .price-tag strong {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: var(--gold-bright);
 }
 
@@ -330,7 +337,7 @@ fieldset.card {
   gap: 10px;
   font-weight: 700;
   font-size: 1.08rem;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   float: left;
   width: 100%;
   color: var(--text);
@@ -360,46 +367,40 @@ fieldset.card {
   margin-bottom: 12px;
 }
 
-/* Sizes */
-.size-grid {
+/* Menu Item Rows */
+.menu-items-list {
   clear: both;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.option-card {
-  cursor: pointer;
-  position: relative;
-}
-
-.option-card-full {
-  grid-column: 1 / -1;
-}
-
-.option-card input {
-  position: absolute;
-  opacity: 0;
-}
-
-.option-body {
+.menu-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
   border: 2px solid var(--border);
   background: var(--bg-soft);
   border-radius: 12px;
-  padding: 14px;
-  height: 100%;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.option-card input:checked + .option-body {
+.menu-item-card.is-selected {
   border-color: var(--gold-bright);
   background: var(--surface-elevated);
 }
 
+.menu-item-info {
+  flex: 1;
+}
+
 .option-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   margin-bottom: 4px;
 }
@@ -426,29 +427,26 @@ fieldset.card {
   color: var(--text-muted);
 }
 
-/* Quantity */
-.qty-row {
+.subblock {
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px dashed var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
 }
 
+/* Quantity */
 .qty-control {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--border);
   border-radius: 999px;
   overflow: hidden;
-  background: var(--bg-soft);
+  background: var(--bg);
+  flex-shrink: 0;
 }
 
 .qty-control button {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border: none;
   background: transparent;
   font-size: 1.15rem;
@@ -462,7 +460,7 @@ fieldset.card {
 }
 
 .qty-control input {
-  width: 40px;
+  width: 34px;
   text-align: center;
   border: none;
   background: transparent;
@@ -612,8 +610,8 @@ fieldset.card {
   border-color: var(--gold-bright);
 }
 
-.field.hidden {
-  display: none;
+.hidden {
+  display: none !important;
 }
 
 /* Summary */
@@ -648,7 +646,7 @@ fieldset.card {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -656,6 +654,16 @@ fieldset.card {
 .summary-total strong {
   font-size: 1.55rem;
   color: var(--gold-bright);
+}
+
+.form-warning {
+  background: rgba(200, 90, 23, 0.22);
+  border: 1px solid var(--ember);
+  color: #ffd6be;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
 }
 
 .summary-note {
@@ -729,8 +737,13 @@ fieldset.card {
 }
 
 @media (max-width: 560px) {
-  .size-grid {
-    grid-template-columns: 1fr;
+  .menu-item-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .qty-control {
+    align-self: flex-end;
   }
 
   .hide-mobile {

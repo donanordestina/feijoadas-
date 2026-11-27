@@ -6,12 +6,10 @@ const CONFIG = {
 };
 
 const form = document.getElementById("order-form");
-const qtyInput = document.getElementById("quantity");
-const qtyMinus = document.getElementById("qty-minus");
-const qtyPlus = document.getElementById("qty-plus");
 const addressField = document.getElementById("address-field");
 const summaryDetails = document.getElementById("summary-details");
 const summaryTotal = document.getElementById("summary-total");
+const formWarning = document.getElementById("form-warning");
 
 function formatBRL(value) {
   return value.toLocaleString("pt-BR", {
@@ -25,7 +23,7 @@ function buildWhatsAppUrl(phone, message) {
 }
 
 // Links diretos para contato rápido
-const quickGreeting = `Olá! Vim pelo cardápio online da ${CONFIG.storeName} e gostaria de fazer um pedido de feijoada.`;
+const quickGreeting = `Olá! Vim pelo cardápio online da ${CONFIG.storeName} e gostaria de fazer um pedido.`;
 ["header-wa-link", "hero-wa-link", "float-wa-link", "footer-wa-1"].forEach((id) => {
   const el = document.getElementById(id);
   if (el) el.href = buildWhatsAppUrl(CONFIG.whatsappPrimary, quickGreeting);
@@ -37,14 +35,29 @@ if (footerWa2) {
 }
 
 function getOrderState() {
-  const selectedSize = form.querySelector('input[name="size"]:checked');
-  const sizeName = selectedSize ? selectedSize.value : "Porção Casal";
-  const sizePrice = selectedSize ? parseFloat(selectedSize.dataset.price) : 33.0;
-  const quantity = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+  const qtyInputs = Array.from(form.querySelectorAll(".item-qty"));
+  const items = qtyInputs
+    .map((input) => {
+      const qty = Math.max(0, parseInt(input.value, 10) || 0);
+      const card = input.closest("[data-item-card]");
+      if (card) card.classList.toggle("is-selected", qty > 0);
+      return {
+        category: input.dataset.category,
+        name: input.dataset.name,
+        price: parseFloat(input.dataset.price),
+        qty,
+      };
+    })
+    .filter((item) => item.qty > 0);
 
-  const allSides = Array.from(form.querySelectorAll('input[name="side"]'));
-  const selectedSides = allSides.filter((el) => el.checked).map((el) => el.value);
-  const removedSides = allSides.filter((el) => !el.checked).map((el) => el.value);
+  const hasFeijoada = items.some((i) => i.category === "Feijoada");
+  const hasBaiao = items.some((i) => i.category === "Baião");
+
+  const feijoadaAllSides = Array.from(form.querySelectorAll('input[name="feijoadaSide"]'));
+  const feijoadaRemovedSides = feijoadaAllSides.filter((el) => !el.checked).map((el) => el.value);
+
+  const baiaoAllSides = Array.from(form.querySelectorAll('input[name="baiaoSide"]'));
+  const baiaoSelectedSides = baiaoAllSides.filter((el) => el.checked).map((el) => el.value);
 
   const selectedExtras = Array.from(form.querySelectorAll('input[name="extra"]:checked')).map((el) => ({
     name: el.value,
@@ -58,16 +71,18 @@ function getOrderState() {
   const waTarget = document.getElementById("wa-target").value || CONFIG.whatsappPrimary;
   const orderNotes = document.getElementById("order-notes").value.trim();
 
-  const extrasTotal = selectedExtras.reduce((sum, item) => sum + item.price, 0);
-  const deliveryFee = deliveryType === "Entrega" ? CONFIG.deliveryFee : 0;
-  const total = sizePrice * quantity + extrasTotal + deliveryFee;
+  const itemsTotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const extrasTotal = selectedExtras.reduce((sum, extra) => sum + extra.price, 0);
+  const hasAnyProduct = items.length > 0 || selectedExtras.length > 0;
+  const deliveryFee = hasAnyProduct && deliveryType === "Entrega" ? CONFIG.deliveryFee : 0;
+  const total = itemsTotal + extrasTotal + deliveryFee;
 
   return {
-    sizeName,
-    sizePrice,
-    quantity,
-    selectedSides,
-    removedSides,
+    items,
+    hasFeijoada,
+    hasBaiao,
+    feijoadaRemovedSides,
+    baiaoSelectedSides,
     selectedExtras,
     deliveryType,
     deliveryFee,
@@ -76,6 +91,7 @@ function getOrderState() {
     paymentMethod,
     waTarget,
     orderNotes,
+    hasAnyProduct,
     total,
   };
 }
@@ -84,47 +100,71 @@ function updateSummary() {
   const state = getOrderState();
 
   addressField.classList.toggle("hidden", state.deliveryType !== "Entrega");
-
-  const lines = [
-    `<div><strong>Porção:</strong> ${state.quantity}x ${state.sizeName}</div>`,
-    `<div><strong>Acompanhamentos:</strong> ${
-      state.removedSides.length === 0
-        ? "Completa (todos inclusos)"
-        : state.selectedSides.length > 0
-          ? `${state.selectedSides.join(", ")} (sem: ${state.removedSides.join(", ")})`
-          : "Nenhum acompanhamento"
-    }</div>`,
-  ];
-
-  if (state.selectedExtras.length > 0) {
-    lines.push(
-      `<div><strong>Extras:</strong> ${state.selectedExtras.map((e) => e.name).join(", ")}</div>`
-    );
+  if (state.hasAnyProduct) {
+    formWarning.classList.add("hidden");
   }
 
-  lines.push(
-    `<div><strong>Recebimento:</strong> ${state.deliveryType}${
-      state.deliveryFee > 0 ? ` (+ ${formatBRL(state.deliveryFee)})` : ""
-    }</div>`
-  );
-  lines.push(`<div><strong>Pagamento:</strong> ${state.paymentMethod}</div>`);
+  const lines = [];
+
+  if (state.items.length === 0 && state.selectedExtras.length === 0) {
+    lines.push("<div>Selecione suas porções de <strong>Feijoada</strong> ou <strong>Baião</strong> ao lado.</div>");
+  } else {
+    state.items.forEach((item) => {
+      lines.push(
+        `<div><strong>${item.qty}x ${item.name}</strong> — ${formatBRL(item.price * item.qty)}</div>`
+      );
+    });
+
+    if (state.hasFeijoada) {
+      lines.push(
+        `<div><strong>Acomp. Feijoada:</strong> ${
+          state.feijoadaRemovedSides.length === 0
+            ? "Completa"
+            : `Sem ${state.feijoadaRemovedSides.join(", ")}`
+        }</div>`
+      );
+    }
+
+    if (state.hasBaiao) {
+      lines.push(
+        `<div><strong>Acomp. Baião:</strong> ${
+          state.baiaoSelectedSides.length > 0 ? state.baiaoSelectedSides.join(", ") : "Sem Farofa D'água"
+        }</div>`
+      );
+    }
+
+    if (state.selectedExtras.length > 0) {
+      lines.push(
+        `<div><strong>Extras:</strong> ${state.selectedExtras.map((e) => e.name).join(", ")}</div>`
+      );
+    }
+
+    lines.push(
+      `<div><strong>Recebimento:</strong> ${state.deliveryType}${
+        state.deliveryFee > 0 ? ` (+ ${formatBRL(state.deliveryFee)})` : ""
+      }</div>`
+    );
+    lines.push(`<div><strong>Pagamento:</strong> ${state.paymentMethod}</div>`);
+  }
 
   summaryDetails.innerHTML = lines.join("");
   summaryTotal.textContent = formatBRL(state.total);
 }
 
-qtyMinus.addEventListener("click", () => {
-  const current = parseInt(qtyInput.value, 10) || 1;
-  if (current > 1) {
-    qtyInput.value = current - 1;
-    updateSummary();
-  }
-});
+form.addEventListener("click", (event) => {
+  const btn = event.target.closest(".qty-btn");
+  if (!btn) return;
 
-qtyPlus.addEventListener("click", () => {
-  const current = parseInt(qtyInput.value, 10) || 1;
-  if (current < 20) {
-    qtyInput.value = current + 1;
+  const control = btn.closest(".qty-control");
+  const input = control?.querySelector(".item-qty");
+  if (!input) return;
+
+  const current = parseInt(input.value, 10) || 0;
+  if (btn.dataset.action === "plus" && current < 20) {
+    input.value = current + 1;
+    updateSummary();
+  } else if (btn.dataset.action === "minus" && current > 0) {
+    input.value = current - 1;
     updateSummary();
   }
 });
@@ -136,16 +176,34 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const state = getOrderState();
 
-  const messageLines = [
-    `🍲 *NOVO PEDIDO — ${CONFIG.storeName}*`,
-    "",
-    `*Item:* ${state.quantity}x ${state.sizeName} (${formatBRL(state.sizePrice * state.quantity)})`,
-    `*Acompanhamentos:* ${
-      state.removedSides.length === 0
-        ? "Completa"
-        : `Sem ${state.removedSides.join(", ")}`
-    }`,
-  ];
+  if (!state.hasAnyProduct) {
+    formWarning.classList.remove("hidden");
+    return;
+  }
+
+  const messageLines = [`🍲 *NOVO PEDIDO — ${CONFIG.storeName}*`, ""];
+
+  state.items.forEach((item) => {
+    messageLines.push(`• ${item.qty}x ${item.name} (${formatBRL(item.price * item.qty)})`);
+  });
+
+  if (state.hasFeijoada) {
+    messageLines.push(
+      `*Acomp. Feijoada:* ${
+        state.feijoadaRemovedSides.length === 0
+          ? "Completa"
+          : `Sem ${state.feijoadaRemovedSides.join(", ")}`
+      }`
+    );
+  }
+
+  if (state.hasBaiao) {
+    messageLines.push(
+      `*Acomp. Baião:* ${
+        state.baiaoSelectedSides.length > 0 ? state.baiaoSelectedSides.join(", ") : "Sem Farofa D'água"
+      }`
+    );
+  }
 
   if (state.selectedExtras.length > 0) {
     messageLines.push(

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Dona Sertaneja — Cardápio & Pedido Rápido de Feijoada</title>
-  <meta name="description" content="A Dona Sertaneja — Sabor Premium, Alma Brasileira & Toque Nordestino. Peça sua feijoada pelo WhatsApp (84) 98717-6550." />
+  <title>A Dona Sertaneja — Feijoada & Baião: Fabuloso Sertão</title>
+  <meta name="description" content="Cardápio completo A Dona Sertaneja: Feijoada Completa e Baião Fabuloso Sertão. Peça rápido pelo WhatsApp (84) 98717-6550." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
         <img class="brand-logo" src="assets/logo.jpg" alt="Logo A Dona Sertaneja" />
         <div class="brand-text">
           <span class="brand-name">A Dona Sertaneja</span>
-          <span class="brand-tag">Sabor Premium • Alma Brasileira</span>
+          <span class="brand-tag">Sabor Premium • Alma Brasileira & Toque Nordestino</span>
         </div>
       </a>
       <div class="topbar-actions">
@@ -42,129 +42,272 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="badge">Sabor Premium • Alma Brasileira & Toque Nordestino</span>
-          <h1>Feijoada quentinha e caprichada.</h1>
+          <h1>Feijoada Completa & Baião: Fabuloso Sertão.</h1>
           <p class="hero-subtitle">
-            Escolha sua porção (Individual, Casal ou Família), adicione extras se desejar e envie seu pedido pronto em segundos para o nosso WhatsApp.
+            Monte seu pedido combinando nossas porções de Feijoada e Baião: Fabuloso Sertão com Farofa D'água, adicione extras e envie tudo pronto no WhatsApp.
           </p>
           <div class="hero-actions">
-            <a href="#pedido" class="btn btn-gold">Montar meu pedido</a>
+            <a href="#feijoada" class="btn btn-gold">Pedir Feijoada</a>
+            <a href="#baiao" class="btn btn-outline-gold">Pedir Baião</a>
             <a id="hero-wa-link" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">
               WhatsApp (84) 98717-6550
             </a>
           </div>
           <ul class="hero-highlights">
-            <li>🍲 Porções a partir de R$ 25,00</li>
+            <li>🍲 Feijoada a partir de R$ 25,00</li>
+            <li>🌵 Baião a partir de R$ 15,00</li>
             <li>📱 (84) 98717-6550 / 99452-7534</li>
-            <li>📸 @adonasertaneja</li>
           </ul>
         </div>
 
-        <div class="hero-media">
+        <div class="hero-media hero-dual-media">
           <div class="hero-image-card">
             <img
               src="assets/feijoada.jpg"
-              alt="Marmita de feijoada A Dona Sertaneja com arroz, couve, farofa, torresmo e laranja"
-              onerror="this.parentElement.classList.add('img-fallback')"
+              alt="Feijoada Completa A Dona Sertaneja em vasilha de isopor"
             />
             <div class="hero-logo-badge">
               <img src="assets/logo.jpg" alt="A Dona Sertaneja" />
             </div>
             <div class="price-tag">
-              <span>Porção Individual</span>
+              <span>Feijoada • A partir de</span>
               <strong>R$ 25,00</strong>
+            </div>
+          </div>
+
+          <div class="hero-image-card hero-image-secondary">
+            <img
+              src="assets/baiao.jpg"
+              alt="Baião Fabuloso Sertão com Farofa D'água A Dona Sertaneja"
+            />
+            <div class="price-tag">
+              <span>Baião • A partir de</span>
+              <strong>R$ 15,00</strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pedido Rápido -->
+    <!-- Pedido Rápido Unificado -->
     <section id="pedido" class="order-section">
       <div class="container">
         <div class="section-head">
-          <h2>Cardápio & Pedido Rápido</h2>
-          <p>Selecione a porção, personalize os acompanhamentos e finalize direto no WhatsApp.</p>
+          <h2>Cardápio Completo & Pedido Rápido</h2>
+          <p>Escolha quantas porções quiser de Feijoada e/ou Baião e finalize direto no WhatsApp.</p>
         </div>
 
         <form id="order-form" class="order-layout" novalidate>
           <div class="order-steps">
-            <!-- 1. Porções -->
-            <fieldset class="card">
+            <!-- 1. Feijoada -->
+            <fieldset class="card" id="feijoada">
               <legend class="step-title">
-                <span class="step-num">1</span> Escolha sua Porção
+                <span class="step-num">1</span> Feijoada Completa
               </legend>
-              <div class="size-grid" id="size-options">
-                <label class="option-card">
-                  <input type="radio" name="size" value="Porção Individual" data-price="25.00" />
-                  <div class="option-body">
+              <p class="step-hint">Adicione as porções desejadas:</p>
+
+              <div class="menu-items-list">
+                <div class="menu-item-card" data-item-card>
+                  <div class="menu-item-info">
                     <div class="option-top">
-                      <strong>Porção Individual</strong>
+                      <strong>Feijoada — Porção Individual</strong>
                       <span class="option-price">R$ 25,00</span>
                     </div>
                     <span class="option-desc">Feijoada completa para 1 pessoa</span>
                   </div>
-                </label>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn" data-action="minus" aria-label="Diminuir Porção Individual de Feijoada">−</button>
+                    <input
+                      type="number"
+                      class="item-qty"
+                      name="item_qty"
+                      data-category="Feijoada"
+                      data-name="Feijoada — Porção Individual"
+                      data-price="25.00"
+                      value="0"
+                      min="0"
+                      max="20"
+                      readonly
+                    />
+                    <button type="button" class="qty-btn" data-action="plus" aria-label="Aumentar Porção Individual de Feijoada">+</button>
+                  </div>
+                </div>
 
-                <label class="option-card">
-                  <input type="radio" name="size" value="Porção Casal" data-price="35.00" checked />
-                  <div class="option-body">
+                <div class="menu-item-card" data-item-card>
+                  <div class="menu-item-info">
                     <div class="option-top">
-                      <strong>Porção Casal <em class="popular-tag">Mais pedida</em></strong>
+                      <strong>Feijoada — Porção Casal <em class="popular-tag">Mais pedida</em></strong>
                       <span class="option-price">R$ 35,00</span>
                     </div>
                     <span class="option-desc">Ideal para 2 pessoas com acompanhamentos</span>
                   </div>
-                </label>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn" data-action="minus" aria-label="Diminuir Porção Casal de Feijoada">−</button>
+                    <input
+                      type="number"
+                      class="item-qty"
+                      name="item_qty"
+                      data-category="Feijoada"
+                      data-name="Feijoada — Porção Casal"
+                      data-price="35.00"
+                      value="0"
+                      min="0"
+                      max="20"
+                      readonly
+                    />
+                    <button type="button" class="qty-btn" data-action="plus" aria-label="Aumentar Porção Casal de Feijoada">+</button>
+                  </div>
+                </div>
 
-                <label class="option-card option-card-full">
-                  <input type="radio" name="size" value="Porção Família" data-price="55.00" />
-                  <div class="option-body">
+                <div class="menu-item-card" data-item-card>
+                  <div class="menu-item-info">
                     <div class="option-top">
-                      <strong>Porção Família</strong>
+                      <strong>Feijoada — Porção Família</strong>
                       <span class="option-price">R$ 55,00</span>
                     </div>
                     <span class="option-desc">Porção generosa para reunir a família</span>
                   </div>
-                </label>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn" data-action="minus" aria-label="Diminuir Porção Família de Feijoada">−</button>
+                    <input
+                      type="number"
+                      class="item-qty"
+                      name="item_qty"
+                      data-category="Feijoada"
+                      data-name="Feijoada — Porção Família"
+                      data-price="55.00"
+                      value="0"
+                      min="0"
+                      max="20"
+                      readonly
+                    />
+                    <button type="button" class="qty-btn" data-action="plus" aria-label="Aumentar Porção Família de Feijoada">+</button>
+                  </div>
+                </div>
               </div>
 
-              <div class="qty-row">
-                <label for="quantity">Quantidade:</label>
-                <div class="qty-control">
-                  <button type="button" id="qty-minus" aria-label="Diminuir quantidade">−</button>
-                  <input type="number" id="quantity" name="quantity" value="1" min="1" max="20" readonly />
-                  <button type="button" id="qty-plus" aria-label="Aumentar quantidade">+</button>
+              <div class="subblock">
+                <p class="step-hint">Acompanhamentos inclusos na Feijoada (desmarque se não quiser algum):</p>
+                <div class="chips-grid" id="feijoada-sides">
+                  <label class="chip-check">
+                    <input type="checkbox" name="feijoadaSide" value="Arroz" checked />
+                    <span>Arroz</span>
+                  </label>
+                  <label class="chip-check">
+                    <input type="checkbox" name="feijoadaSide" value="Farofa" checked />
+                    <span>Farofa</span>
+                  </label>
+                  <label class="chip-check">
+                    <input type="checkbox" name="feijoadaSide" value="Couve" checked />
+                    <span>Couve</span>
+                  </label>
+                  <label class="chip-check">
+                    <input type="checkbox" name="feijoadaSide" value="Vinagrete" checked />
+                    <span>Vinagrete</span>
+                  </label>
+                  <label class="chip-check">
+                    <input type="checkbox" name="feijoadaSide" value="Laranja" checked />
+                    <span>Laranja</span>
+                  </label>
                 </div>
               </div>
             </fieldset>
 
-            <!-- 2. Acompanhamentos -->
-            <fieldset class="card">
+            <!-- 2. Baião: Fabuloso Sertão -->
+            <fieldset class="card" id="baiao">
               <legend class="step-title">
-                <span class="step-num">2</span> Acompanhamentos inclusos
+                <span class="step-num">2</span> Baião: Fabuloso Sertão
               </legend>
-              <p class="step-hint">Desmarque caso não queira algum acompanhamento:</p>
-              <div class="chips-grid" id="sides-options">
-                <label class="chip-check">
-                  <input type="checkbox" name="side" value="Arroz" checked />
-                  <span>Arroz</span>
-                </label>
-                <label class="chip-check">
-                  <input type="checkbox" name="side" value="Farofa" checked />
-                  <span>Farofa</span>
-                </label>
-                <label class="chip-check">
-                  <input type="checkbox" name="side" value="Couve" checked />
-                  <span>Couve</span>
-                </label>
-                <label class="chip-check">
-                  <input type="checkbox" name="side" value="Vinagrete" checked />
-                  <span>Vinagrete</span>
-                </label>
-                <label class="chip-check">
-                  <input type="checkbox" name="side" value="Laranja" checked />
-                  <span>Laranja</span>
-                </label>
+              <p class="step-hint">Todas as porções acompanham Farofa D'água:</p>
+
+              <div class="menu-items-list">
+                <div class="menu-item-card" data-item-card>
+                  <div class="menu-item-info">
+                    <div class="option-top">
+                      <strong>Baião — Porção Individual</strong>
+                      <span class="option-price">R$ 15,00</span>
+                    </div>
+                    <span class="option-desc">300 gramas de Baião: Fabuloso Sertão • Farofa D'água</span>
+                  </div>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn" data-action="minus" aria-label="Diminuir Porção Individual de Baião">−</button>
+                    <input
+                      type="number"
+                      class="item-qty"
+                      name="item_qty"
+                      data-category="Baião"
+                      data-name="Baião: Fabuloso Sertão — Individual (300g)"
+                      data-price="15.00"
+                      value="0"
+                      min="0"
+                      max="20"
+                      readonly
+                    />
+                    <button type="button" class="qty-btn" data-action="plus" aria-label="Aumentar Porção Individual de Baião">+</button>
+                  </div>
+                </div>
+
+                <div class="menu-item-card" data-item-card>
+                  <div class="menu-item-info">
+                    <div class="option-top">
+                      <strong>Baião — Porção Casal <em class="popular-tag">Mais pedida</em></strong>
+                      <span class="option-price">R$ 20,00</span>
+                    </div>
+                    <span class="option-desc">500 gramas de Baião: Fabuloso Sertão • Farofa D'água</span>
+                  </div>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn" data-action="minus" aria-label="Diminuir Porção Casal de Baião">−</button>
+                    <input
+                      type="number"
+                      class="item-qty"
+                      name="item_qty"
+                      data-category="Baião"
+                      data-name="Baião: Fabuloso Sertão — Casal (500g)"
+                      data-price="20.00"
+                      value="0"
+                      min="0"
+                      max="20"
+                      readonly
+                    />
+                    <button type="button" class="qty-btn" data-action="plus" aria-label="Aumentar Porção Casal de Baião">+</button>
+                  </div>
+                </div>
+
+                <div class="menu-item-card" data-item-card>
+                  <div class="menu-item-info">
+                    <div class="option-top">
+                      <strong>Baião — Porção Família</strong>
+                      <span class="option-price">R$ 38,00</span>
+                    </div>
+                    <span class="option-desc">1 Kg de Baião: Fabuloso Sertão • Farofa D'água</span>
+                  </div>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn" data-action="minus" aria-label="Diminuir Porção Família de Baião">−</button>
+                    <input
+                      type="number"
+                      class="item-qty"
+                      name="item_qty"
+                      data-category="Baião"
+                      data-name="Baião: Fabuloso Sertão — Família (1 Kg)"
+                      data-price="38.00"
+                      value="0"
+                      min="0"
+                      max="20"
+                      readonly
+                    />
+                    <button type="button" class="qty-btn" data-action="plus" aria-label="Aumentar Porção Família de Baião">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subblock">
+                <p class="step-hint">Acompanhamento incluso no Baião (desmarque se não quiser):</p>
+                <div class="chips-grid" id="baiao-sides">
+                  <label class="chip-check">
+                    <input type="checkbox" name="baiaoSide" value="Farofa D'água" checked />
+                    <span>Farofa D'água</span>
+                  </label>
+                </div>
               </div>
             </fieldset>
 
@@ -207,7 +350,7 @@
               </div>
             </fieldset>
 
-            <!-- 4. Dados de entrega -->
+            <!-- 4. Entrega, pagamento e envio -->
             <fieldset class="card">
               <legend class="step-title">
                 <span class="step-num">4</span> Entrega, pagamento e envio
@@ -267,8 +410,12 @@
 
             <div class="summary-total">
               <span>Total estimado</span>
-              <strong id="summary-total">R$ 35,00</strong>
+              <strong id="summary-total">R$ 0,00</strong>
             </div>
+
+            <p id="form-warning" class="form-warning hidden">
+              Escolha pelo menos uma porção ou extra para enviar o pedido.
+            </p>
 
             <button type="submit" class="btn btn-wa btn-lg btn-full">
               Enviar pedido no WhatsApp
